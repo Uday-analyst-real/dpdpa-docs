@@ -1,0 +1,232 @@
+.catalog {
+  margin: 1.75rem 0 3rem;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: minmax(16rem, 2fr) repeat(2, minmax(10rem, 1fr)) auto;
+  gap: 0.85rem;
+  align-items: end;
+  padding: 1.25rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 0.85rem;
+  background: var(--ifm-background-surface-color);
+}
+
+.searchField,
+.filterField {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.controls label {
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.controls input,
+.controls select {
+  width: 100%;
+  min-height: 2.7rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--ifm-color-emphasis-400);
+  border-radius: 0.5rem;
+  color: var(--ifm-font-color-base);
+  background: var(--ifm-background-color);
+  font: inherit;
+}
+
+.controls input:focus-visible,
+.controls select:focus-visible,
+.clearButton:focus-visible,
+.emptyState button:focus-visible,
+.sources summary:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.clearButton,
+.emptyState button {
+  min-height: 2.7rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--ifm-color-primary);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--ifm-color-primary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.clearButton:hover,
+.emptyState button:hover {
+  background: var(--ifm-color-emphasis-100);
+}
+
+.resultsHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin: 1.3rem 0 0.8rem;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.9rem;
+}
+
+.resultCount {
+  margin: 0;
+  color: var(--ifm-font-color-base);
+  font-weight: 700;
+}
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 1rem;
+}
+
+.card {
+  min-width: 0;
+  padding: 1.2rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 0.85rem;
+  background: var(--ifm-background-surface-color);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.category {
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.card h2 {
+  margin: 0.15rem 0 0;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.tag {
+  flex: none;
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.pii {
+  background: var(--ifm-color-info-contrast-background);
+  color: var(--ifm-color-info-contrast-foreground);
+}
+
+.spii {
+  background: var(--ifm-color-warning-contrast-background);
+  color: var(--ifm-color-warning-contrast-foreground);
+}
+
+.description {
+  margin: 0.85rem 0 1rem;
+  line-height: 1.55;
+}
+
+.detail {
+  margin-top: 0.95rem;
+}
+
+.detail h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.regex {
+  display: block;
+  max-width: 100%;
+  padding: 0.55rem 0.65rem;
+  border-radius: 0.4rem;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  white-space: normal;
+  background: var(--ifm-color-emphasis-100);
+  font-size: 0.78rem;
+}
+
+.aliases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.aliases code {
+  max-width: 100%;
+  padding: 0.2rem 0.35rem;
+  overflow-wrap: anywhere;
+  font-size: 0.76rem;
+}
+
+.sources {
+  margin-top: 1rem;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+  padding-top: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.sources summary {
+  color: var(--ifm-color-primary);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.sources ul {
+  columns: 2;
+  gap: 1.5rem;
+  margin: 0.65rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.sources li {
+  break-inside: avoid;
+  overflow-wrap: anywhere;
+}
+
+.emptyState {
+  padding: 2.5rem 1rem;
+  border: 1px dashed var(--ifm-color-emphasis-400);
+  border-radius: 0.85rem;
+  text-align: center;
+}
+
+.emptyState h2 {
+  font-size: 1.2rem;
+}
+
+@media (max-width: 900px) {
+  .controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .searchField {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 540px) {
+  .controls {
+    grid-template-columns: 1fr;
+  }
+
+  .searchField {
+    grid-column: auto;
+  }
+
+  .sources ul {
+    columns: 1;
+  }
+}

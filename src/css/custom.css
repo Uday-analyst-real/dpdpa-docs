@@ -38,3 +38,29 @@ a, button {
   cursor: url('/img/click.png'), pointer;
 }
 
+/* Wrap every regex table on the Types of PII Data Parameters page. */
+.theme-doc-markdown:has(> h3#communications-and-work) > h3 + table {
+  table-layout: fixed;
+  width: 100%;
+}
+
+.theme-doc-markdown:has(> h3#communications-and-work) > h3 + table th:last-child {
+  width: 38%;
+}
+
+.theme-doc-markdown:has(> h3#communications-and-work) > h3 + table th,
+.theme-doc-markdown:has(> h3#communications-and-work) > h3 + table td {
+  overflow-wrap: anywhere;
+}
+
+.theme-doc-markdown:has(> h3#communications-and-work) > h3 + table td code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.theme-doc-markdown:has(> h3#communications-and-work) > h3 + table td:last-child code {
+  display: block;
+  max-width: 100%;
+}
+
