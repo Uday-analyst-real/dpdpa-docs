@@ -8,6 +8,41 @@ import CountdownTimer from "../components/CountdownTimer";
 import Heading from '@theme/Heading';
 import styles from './index.module.css';
 
+function OfficialBoardBanner() {
+  return (
+    <div className={styles.disclaimerBanner} role="note" aria-label="Official Data Protection Board of India website notice">
+      <div className={styles.disclaimerInner}>
+        <span className={styles.disclaimerIcon} aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L3 6.5V11C3 16.25 6.84 21.15 12 22.35C17.16 21.15 21 16.25 21 11V6.5L12 2Z" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="1.5"/>
+            <path d="M9 12L11 14L15 9.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </span>
+        <span className={styles.liveBadge}>
+          <span className={styles.liveDot} aria-hidden="true"></span>
+          LIVE
+        </span>
+        <p className={styles.disclaimerText}>
+          <span className={styles.disclaimerLabel}>Official Update:</span>{' '}
+          The official website of the <strong>Data Protection Board of India</strong> is now live
+          <span className={styles.disclaimerSep} aria-hidden="true"> &mdash; </span>
+          <a
+            href="https://dpi.gov.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.disclaimerLink}
+          >
+            dpi.gov.in
+            <svg className={styles.externalIcon} width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </a>
+        </p>
+      </div>
+    </div>
+  );
+}
+
 function HomepageHeader() {
   const { siteConfig } = useDocusaurusContext();
 
@@ -92,6 +127,7 @@ export default function Home() {
     <Layout
       title="DPDPA Guide 2025 | Digital Personal Data Protection Act Explained"
       description="Understand India’s Digital Personal Data Protection Act (DPDPA). Clear explanations, compliance tips, and practical guidance for businesses and professionals.">
+      <OfficialBoardBanner />
       <HomepageHeader />
       <main>
         <HomepageFeatures />
